@@ -16,6 +16,10 @@ The browser connects directly to the calculator. It does not send calculator dat
 
 After the page reports a completed transfer, open the calculator's Python App, select `EVOSETUP`, and press Enter. EVOKER appears on the home grid. Rebooting returns the calculator to stock; run EVOSETUP again after reboot to restore EVOKER.
 
+## Publish with GitHub Pages
+
+The first deployment requires a repository owner to enable Pages: open **Settings → Pages**, set the build and deployment source to **GitHub Actions**, then run the **Deploy web installer** workflow. The Pages API is not available to this session's GitHub App, so it cannot enable the site itself. Once Pages is enabled, pushes to `main` deploy automatically at `https://tomtom-cmd-alt.github.io/rEVOluTIon-web-installer/`.
+
 ## Development
 
 The Pages workflow tests the Kermit/CBOR browser protocol and builds the static deployment directory. `scripts/build_payloads.py` downloads the upstream rEVOluTIon source at the pinned commit `10aa16fc34d76b4c5afc1e6a746c76e745d9899b`, validates the package assets against their SHA-256 manifest, and generates transfer payloads for the three supported OS versions.
